@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Makkal meter- Tamil Nadu (Mini Pilot)</title>
+    
+</head>
+<body>
+        <nav class="navbar">
+    <div class="logo">🗳️ Makkal Meter</div>
+    
+    <div class="hamburger" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Leaderboard</a></li>
+        <li><a href="#">Heatmap</a></li>
+        <li><a href="#">About</a></li>
+        <li><button class="login-btn">Login</button></li>
+    </ul>
+</nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Live Status</h2>
+            <div id="mapContainer" class="map-grid">
+                </div>
+            <p style="font-size: 0.8rem; color: #666; margin-top: 15px;">*This is a demo. Green = Good, Red = Needs Attention.</p>
+        </div>
+
+        <div class="card">
+            <h2> Top city</h2>
+            <ul id="leaderboardList" class="leaderboard-list">
+                </ul>
+        </div>
+
+        <div class="card form-section">
+            <h2>📢 Report an Issue</h2>
+            <div style="display: flex; gap: 10px;">
+                <select id="districtSelect">
+                
+                    </select>
+                <select id="issueType">
+                    <option value="water">💧 Water Not Coming</option>
+                    <option value="road">🛣️ Damaged Road</option>
+                    <option value="power">⚡ Power Cut</option>
+                    <option value="garbage">🗑️ Garbage Overflow</option>
+                </select>
+            </div>
+            <h2>📢 upload the image</h2>
+<div style="display: flex; gap: 10px;">
+    
+
+<div style="margin-top: 15px;">
+    <label for="file-upload" class="custom-file-upload">
+        📸 Click to Upload Photo Proof
+    </label>
+    <input id="file-upload" type="file" accept="image/*" onchange="showPreview(event)"/>
+</div>
+
+<div id="previewContainer">
+    <p style="margin:0 0 5px 0; font-size:0.8rem; color:#666;">Attached Proof:</p>
+    <img id="previewImage" src="" alt="Image Preview" />
+</div>
+
+<textarea id="issueDesc" rows="2" placeholder="Describe the location/details..."></textarea>
+<button class="submit-btn" onclick="submitComplaint()">🚀 Submit Complaint & Downvote</button>
+            
+        </div>
+        <section class="gallery-section">
+    <h2 style="text-align: center; color: #1a237e;">📸 Recent Community Reports</h2>
+    
+    <div class="gallery-grid">
+        
+        <div class="gallery-item">
+                      <img src="4.png"/>
+
+            <div class="overlay">
+                <h3>let unite </h3>
+                <p>no more problems</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="1.png"/>
+            <div class="overlay">
+                <h3>no more black democracy</h3>
+                <p>Rise your complains</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+                        <img src="2.png"/>
+
+            <div class="overlay">
+                <h3>Raise your voice</h3>
+                <p>through makkal metter</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="3.png"/>
+
+            <div class="overlay">
+                <h3>Rise together</h3>
+                <p>Time to rate our nation</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+        <footer class="site-footer">
+    <div class="footer-container">
+        
+        <div class="footer-col">
+            <h3>🗳️ Makkal Meter</h3>
+            <p>Empowering citizens of Tamil Nadu to track, rate, and improve governance through data.</p>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Leaderboard</a></li>
+                <li><a href="#">Live Heatmap</a></li>
+                <li><a href="#">Submit Petition</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Contact Us</h4>
+            <p>📧 support@makkalmeter.tn</p>
+            <p>📍 Chennai, Tamil Nadu</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/logi_editz__?igsh=MTBwMHh3enUweTNiaw==">Instagram</a>
+                <a href="https://www.facebook.com/share/181oJSHgBA/">Face book</a>
+                <a href="#">Reddit</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy;logesh 2026 Makkal Meter. Built for Democracy.</p>
+        <p>ONLY A DEMO WEBSITE NOT YET FULLY PREPARED IT ONLY A 5% OF THE 100%</p>
+    </div>
+</footer>
+
+    </div>
+    
+
+    <script>
+        /* --- Mobile Menu Toggle --- */
+function toggleMenu() {
+    const navLinks = document.getElementById('navLinks');
+    // This adds/removes the 'active' class we defined in CSS
+    navLinks.classList.toggle('active');
+}
+        /* --- JAVASCRIPT LOGIC --- */
+
+        // 1. SIMULATED DATABASE (JSON DATA)
+        // In the real app, this comes from Django/SQL
+        let districts = [
+            { id: 1, name: "Anna Nagar", mla: "Mr. Ravi", rating: 4.8, issues: 2 },
+            { id: 2, name: "Coimbatore South", mla: "Mrs. Vanathi", rating: 4.9, issues: 0 },
+            { id: 3, name: "Madurai Central", mla: "Mr. Palanivel", rating: 3.5, issues: 45 },
+            { id: 4, name: "Salem West", mla: "Mr. Arul", rating: 4.2, issues: 12 },
+            { id: 5, name: "Thanjavur", mla: "Mr. Neelamegam", rating: 2.9, issues: 80 },
+            { id: 6, name: "Tambaram", mla: "Mr. Raja", rating: 3.1, issues: 65 }
+        ];
+
+        // 2. RENDER FUNCTIONS
+        function renderDashboard() {
+            const mapContainer = document.getElementById('mapContainer');
+            const leaderboardList = document.getElementById('leaderboardList');
+            const districtSelect = document.getElementById('districtSelect');
+
+            // Clear current content
+            mapContainer.innerHTML = '';
+            leaderboardList.innerHTML = '';
+            districtSelect.innerHTML = '';
+
+            // Sort data for leaderboard (Highest rating first)
+            // We create a copy using [...districts] so we don't mess up the original order for the dropdown
+            const sortedDistricts = [...districts].sort((a, b) => b.rating - a.rating);
+
+            // Loop through data to build UI
+            sortedDistricts.forEach((d, index) => {
+                // A. Build Leaderboard Item
+                const li = document.createElement('li');
+                li.className = 'leaderboard-item';
+                li.innerHTML = `
+                    <span class="rank">#${index + 1}</span>
+                    <span class="thoguthi-name">${d.name} <small style="color:#888">(${d.mla})</small></span>
+                    <span class="star-val">⭐ ${d.rating.toFixed(1)}</span>
+                `;
+                leaderboardList.appendChild(li);
+            });
+
+            // Loop through original list for Map & Dropdown
+            districts.forEach(d => {
+                // B. Build Map Block
+                const block = document.createElement('div');
+                block.className = 'district-block';
+                // Color Logic: Green if > 4.0, Orange if > 3.0, Red if < 3.0
+                let color = d.rating >= 4.0 ? '#2e7d32' : (d.rating >= 3.0 ? '#f57f17' : '#c62828');
+                block.style.backgroundColor = color;
+                block.innerHTML = `
+                    <div>${d.name}</div>
+                    <div class="rating-badge">${d.rating.toFixed(1)} ★</div>
+                `;
+                mapContainer.appendChild(block);
+
+                // C. Build Dropdown Option
+                const option = document.createElement('option');
+                option.value = d.id;
+                option.text = d.name;
+                districtSelect.appendChild(option);
+            });
+        }
+
+        // 3. ACTION FUNCTION (What happens when you click Submit)
+        function submitComplaint() {
+            const selectedId = parseInt(document.getElementById('districtSelect').value);
+            
+            // Find the district in our "Database"
+            const district = districts.find(d => d.id === selectedId);
+            
+            if(district) {
+                // THE MATH LOGIC: Drop rating by 0.1 for every complaint
+                // In real life, this logic would be on the server
+                district.rating = Math.max(0, district.rating - 0.2); // Decrease rating
+                district.issues += 1; // Increase issue count
+
+                alert(`Complaint Registered for ${district.name}!\nRating dropped to ${district.rating.toFixed(1)} ⭐`);
+                
+                // Re-render the screen to show changes
+                renderDashboard(); 
+            }
+        }
+
+        // Initial Run
+        renderDashboard();
+        /* --- NEW FUNCTION: Show Image Preview --- */
+function showPreview(event) {
+    const file = event.target.files[0];
+    if(file) {
+        // Create a temporary URL for the selected file
+        const src = URL.createObjectURL(file);
+        
+        // Show the preview container
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImage = document.getElementById('previewImage');
+        
+        previewImage.src = src;
+        previewContainer.style.display = 'block'; // Make it visible
+        
+        // Update the label text
+        document.querySelector('.custom-file-upload').innerText = "✅ Photo Selected: " + file.name;
+    }
+}
+
+// Update your existing submitComplaint function to clear the image
+const originalSubmit = submitComplaint; // save old function logic if you want
+submitComplaint = function() {
+    // 1. Run the original logic (rating drop etc.)
+    // (Copy your logic from the previous code here, or just wrap it)
+    
+    const selectedId = parseInt(document.getElementById('districtSelect').value);
+    const district = districts.find(d => d.id === selectedId);
+    
+    if(district) {
+        // Math Logic
+        district.rating = Math.max(0, district.rating - 0.2);
+        district.issues += 1;
+        
+        alert(`Complaint Registered with Photo for ${district.name}!\nRating dropped to ${district.rating.toFixed(1)} ⭐`);
+        
+        renderDashboard(); 
+
+        // 2. RESET THE FORM
+        document.getElementById('file-upload').value = ""; // Clear file
+        document.getElementById('previewContainer').style.display = "none"; // Hide preview
+        document.querySelector('.custom-file-upload').innerText = "📸 Click to Upload Photo Proof"; // Reset label
+        document.getElementById('issueDesc').value = ""; // Clear text
+    }
+}
+
+    </script>
+</body>
+</html>

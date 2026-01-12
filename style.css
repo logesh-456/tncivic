@@ -1,0 +1,551 @@
+
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #0c1ccc; /* Deep Blue */
+            --accent: #ff6f00;  /* Amber/Orange */
+            --bg: #f4f7f6;
+            --success: #2e7d32;
+            --danger: #c62828;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg);
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 1.8rem; }
+        header p { margin: 5px 0 0; opacity: 0.8; font-size: 0.9rem; }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        h2 { border-bottom: 2px solid var(--accent); padding-bottom: 10px; margin-top: 0; color: var(--primary); }
+
+        /* Section 1: The "Fake" Map */
+        .map-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .district-block {
+            padding: 15px;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .district-block:hover { transform: scale(1.02); }
+        .rating-badge { font-weight: bold; font-size: 1.2rem; background: rgba(0,0,0,0.2); padding: 2px 8px; border-radius: 4px; }
+
+        /* Section 2: Leaderboard */
+        .leaderboard-list {
+            list-style: none;
+            padding: 0;
+        }
+        .leaderboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .leaderboard-item:nth-child(1) { background: #fff8e1; border-left: 4px solid gold; } /* Gold */
+        .leaderboard-item:nth-child(2) { border-left: 4px solid silver; } /* Silver */
+        .leaderboard-item:nth-child(3) { border-left: 4px solid #cd7f32; } /* Bronze */
+        
+        .rank { font-weight: bold; width: 30px; color: var(--primary); }
+        .thoguthi-name { flex-grow: 1; font-weight: 500; }
+        .star-val { font-weight: bold; color: var(--accent); }
+
+        /* Section 3: Report Form */
+        .form-section { grid-column: 1 / -1; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background-color: #e65100; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* --- Navbar Container --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Subtle shadow */
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* --- Logo --- */
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1a237e; /* Deep Blue */
+    cursor: pointer;
+}
+
+/* --- Navigation Links --- */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px; /* Space between links */
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 1rem;
+    position: relative; /* Needed for the hover effect */
+    padding-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+/* --- THE HOVER EFFECT (Sliding Underline) --- */
+.nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #ff6f00; /* Orange Accent */
+    transition: width 0.3s ease-in-out; /* Smooth slide */
+}
+
+.nav-links li a:hover::after {
+    width: 100%; /* Expands to full width on hover */
+}
+
+.nav-links li a:hover {
+    color: #ff6f00; /* Text turns orange too */
+}
+
+/* --- Login Button --- */
+.login-btn {
+    padding: x
+    ;
+    width: 250px;
+    background-color: #1a237e;
+    color: white;
+    border: none;
+    border-radius: 50px; /* Rounded pill shape */
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    width: auto;
+}
+
+.login-btn:hover {
+    background-color: #ff6f00;
+    transform: translateY(-2px); /* Slight lift effect */
+}
+/* --- Photo Upload Styling --- */
+input[type="file"] {
+    display: none; /* Hide the ugly default button */
+}
+
+.custom-file-upload {
+    display: block;
+    padding: 12px;
+    background-color: #e3f2fd; /* Light Blue */
+    color: #1a237e;
+    border: 2px dashed #1a237e;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+}
+
+.custom-file-upload:hover {
+    background-color: #bbdefb;
+}
+
+/* The Image Preview Box */
+#previewContainer {
+    display: none; /* Hidden by default */
+    text-align: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+#previewImage {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+/* --- FOOTER STYLES --- */
+.site-footer {
+    background-color: #1a237e; /* Matches your Navbar */
+    color: white;
+    padding-top: 40px;
+    margin-top: 50px; /* Pushes footer down from content */
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 Equal Columns */
+    gap: 30px;
+}
+
+/* Footer Headings */
+.footer-col h3 {
+    margin-top: 0;
+    color: #ff6f00; /* Orange Accent */
+}
+
+.footer-col h4 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ff6f00;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.footer-col p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    line-height: 1.6;
+}
+
+/* Footer Links */
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: white;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: all 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #ff6f00; /* Orange on hover */
+    padding-left: 5px; /* Slide effect */
+    opacity: 1;
+}
+
+/* Social Links (Simple text buttons) */
+.social-links a {
+    display: inline-block;
+    margin-right: 10px;
+    color: #1a237e;
+    background: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.social-links a:hover {
+    background: #ff6f00;
+    color: white;
+}
+
+/* Bottom Bar */
+.footer-bottom {
+    background-color: #10154c; /* Darker Blue */
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* Stack vertically on phone */
+        text-align: center;
+    }
+    /* --- Global Reset (Fixes the overflow issues) --- */
+* {
+    box-sizing: border-box; /* Prevents padding from breaking layout */
+}
+
+/* --- Navbar Styles --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a237e; /* Deep Blue */
+    padding: 1rem 1.5rem;
+    position: relative;
+    color: white;
+    z-index: 1000; /* Ensures it stays on top */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+/* Desktop Menu (Default) */
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #ff6f00;
+}
+
+/* Login Button */
+.login-btn {
+    background-color: white;
+    color: #1a237e;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    width: auto; /* Fixes the stretching issue */
+}
+
+/* Hamburger Icon (Hidden on Desktop) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+}
+
+/* --- MOBILE VIEW (Max-width 768px) --- */
+@media (max-width: 768px) {
+    /* Show the hamburger icon */
+    .hamburger {
+        display: flex;
+    }
+
+    /* Hide the menu items by default */
+    .nav-links {
+        display: none; /* Hidden! */
+        width: 100%;
+        flex-direction: column; /* Stack vertically */
+        position: absolute;
+        top: 60px; /* Below the navbar */
+        left: 0;
+        background-color: #1a237e; /* Same blue background */
+        text-align: center;
+        padding: 20px 0;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    /* When the menu is "active", show it as flex */
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    /* Make Login button fit nicely on mobile */
+    .login-btn {
+        width: 80%; /* Almost full width for easy tapping */
+        padding: 12px;
+    }
+}
+}
+/* --- Gallery Section --- */
+.gallery-section {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Auto responsive */
+    gap: 20px;
+}
+
+/* Individual Card */
+.gallery-item {
+    position: relative;
+    overflow: hidden; /* Keeps the zoom inside the box */
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    cursor: pointer;
+    height: 250px; /* Fixed height for uniformity */
+}
+
+/* The Image */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image fills box without stretching */
+    transition: transform 0.4s ease; /* Smooth Zoom */
+    display: block;
+}
+
+/* The Zoom Effect */
+.gallery-item:hover img {
+    transform: scale(1.1); /* Zoom in by 10% */
+}
+
+/* The Overlay Text (Hidden by default) */
+.overlay {
+    position: absolute;
+    bottom: -100%; /* Start hidden below the card */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); /* Dark fade */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Push text to bottom */
+    padding: 20px;
+    box-sizing: border-box;
+    transition: bottom 0.3s ease-in-out; /* Slide up animation */
+}
+
+/* Slide Up Effect */
+.gallery-item:hover .overlay {
+    bottom: 0; /* Move to normal position */
+}
+
+.overlay h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #ff6f00; /* Orange accent */
+}
+
+.overlay p {
+    margin: 5px 0 0;
+    font-size: 0.9rem;
+    color: #eee;
+}
+/* --- MOBILE FOOTER FIX --- */
+@media (max-width: 768px) {
+    
+    /* 1. Reduce the massive outer padding */
+    .site-footer {
+        padding-top: 20px; /* Was 40px */
+        margin-top: 30px;  /* Was 50px */
+    }
+
+    /* 2. Tighten the gap between sections */
+    .footer-container {
+        gap: 20px; /* Was 30px */
+        text-align: center; /* Keep text centered */
+    }
+
+    /* 3. Make the Title and Text smaller */
+    .footer-col h3 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+    }
+    
+    .footer-col p {
+        font-size: 0.85rem;
+        margin-bottom: 10px;
+    }
+
+    /* 4. OPTIONAL: Make Links & Contact sit side-by-side 
+       (This drastically reduces height) */
+    .footer-container {
+        display: grid;
+        /* This magic line makes the first column full width, 
+           and the next two columns share 50% width each */
+        grid-template-columns: 1fr 1fr; 
+        grid-template-areas: 
+            "brand brand"
+            "links contact";
+    }
+
+    /* Assigning areas for the side-by-side layout */
+    .footer-col:nth-child(1) { grid-area: brand; }
+    .footer-col:nth-child(2) { grid-area: links; }
+    .footer-col:nth-child(3) { grid-area: contact; }
+}
